@@ -1,0 +1,17 @@
+{
+  "name": "@dastagmbh/node-red-edifact-compare",
+  "version": "0.1.0",
+  "description": "Compare EDIFACT ORDERS and ORDRSP lines in Node-RED and route discrepancies for review (limited D.96A profile).",
+  "author": "DASTA GmbH",
+  "license": "Apache-2.0",
+  "homepage": "https://www.dasta-gmbh.de/en/insights/edifact-compare/",
+  "repository": {"type":"git","url":"git+https://github.com/DASTA-GmbH/node-red-edifact-compare.git"},
+  "bugs": {"url":"https://github.com/DASTA-GmbH/node-red-edifact-compare/issues"},
+  "engines": {"node": ">=22.22.0"},
+  "keywords": ["node-red", "edifact", "orders", "ordrsp", "edi"],
+  "publishConfig": {"access":"public"},
+  "main":"edifact.js",
+  "files":["edifact.js","edifact.html","src/compare.js","src/parse.js","examples/compare.json"],
+  "node-red":{"version":">=4.0.0 <6","nodes":{"dasta-edifact-compare":"edifact.js"}},
+  "scripts":{"test":"node --test test/*.test.js"}
+}

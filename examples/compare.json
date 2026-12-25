@@ -1,0 +1,158 @@
+[
+  {
+    "id": "eda5740000000000",
+    "type": "tab",
+    "label": "Compare ORDERS and ORDRSP",
+    "disabled": false,
+    "info": "Synthetic D.96A examples. Click each Inject button and check the Debug sidebar. Matching fields do not authorize an order."
+  },
+  {
+    "id": "eda5740000000001",
+    "type": "inject",
+    "z": "eda5740000000000",
+    "name": "1 · Matching line",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"orders\": \"UNH+1+ORDERS:D:96A:UN'BGM+220+PO42+9'DTM+137:20270107:102'LIN+10++A-100:SA'QTY+21:12:PCE'DTM+2:20270115:102'UNS+S'UNT+8+1'\", \"ordrsp\": \"UNH+2+ORDRSP:D:96A:UN'BGM+231+RE42+29'DTM+137:20270108:102'RFF+ON:PO42'LIN+10+5+A-100:SA'QTY+113:12:PCE'DTM+69:20270115:102'UNS+S'UNT+9+2'\"}",
+    "payloadType": "json",
+    "x": 180,
+    "y": 140,
+    "wires": [
+      [
+        "eda5740000000004"
+      ]
+    ]
+  },
+  {
+    "id": "eda5740000000002",
+    "type": "inject",
+    "z": "eda5740000000000",
+    "name": "2 · Four lines to review",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"orders\": \"UNA:+.? '\\nUNH+1+ORDERS:D:96A:UN'\\nBGM+220+PO?+2027-42+9'\\nDTM+137:20270107:102'\\nNAD+BY+BUYER'\\nNAD+SU+SUPPLIER'\\nLIN+10++A-100:SA'\\nQTY+21:12:PCE'\\nDTM+2:20270115:102'\\nLIN+20++B-200:SA'\\nQTY+21:18.50:KGM'\\nDTM+2:20270115:102'\\nLIN+30++A-100:SA'\\nQTY+21:24:PCE'\\nDTM+2:20270116:102'\\nLIN+40++D-400:SA'\\nQTY+21:5:PCE'\\nDTM+2:20270118:102'\\nUNS+S'\\nCNT+2:4'\\nUNT+20+1'\\n\", \"ordrsp\": \"UNA:+,? '\\nUNH+2+ORDRSP:D:96A:UN'\\nBGM+231+RE-036+4'\\nDTM+137:20270108:102'\\nRFF+ON:PO?+2027-42'\\nNAD+BY+BUYER'\\nNAD+SU+SUPPLIER'\\nLIN+20+5+B-200:SA'\\nQTY+113:18,5:KGM'\\nDTM+69:20270115:102'\\nLIN+10+3+A-100:SA'\\nQTY+113:9:PCE'\\nDTM+69:20270117:102'\\nLIN+40+3+D-400:SA'\\nQTY+113:5:KGM'\\nDTM+69:20270118:102'\\nLIN+50+1+E-500:SA'\\nQTY+113:2:PCE'\\nDTM+69:20270120:102'\\nUNS+S'\\nCNT+2:4'\\nUNT+21+2'\\n\"}",
+    "payloadType": "json",
+    "x": 180,
+    "y": 220,
+    "wires": [
+      [
+        "eda5740000000004"
+      ]
+    ]
+  },
+  {
+    "id": "eda5740000000003",
+    "type": "inject",
+    "z": "eda5740000000000",
+    "name": "3 · Wrong reference",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"orders\": \"UNH+1+ORDERS:D:96A:UN'BGM+220+PO42+9'DTM+137:20270107:102'LIN+10++A-100:SA'QTY+21:12:PCE'DTM+2:20270115:102'UNS+S'UNT+8+1'\", \"ordrsp\": \"UNH+2+ORDRSP:D:96A:UN'BGM+231+RE42+29'DTM+137:20270108:102'RFF+ON:PO43'LIN+10+5+A-100:SA'QTY+113:12:PCE'DTM+69:20270115:102'UNS+S'UNT+9+2'\"}",
+    "payloadType": "json",
+    "x": 180,
+    "y": 300,
+    "wires": [
+      [
+        "eda5740000000004"
+      ]
+    ]
+  },
+  {
+    "id": "eda5740000000004",
+    "type": "dasta-edifact-compare",
+    "z": "eda5740000000000",
+    "name": "",
+    "x": 490,
+    "y": 220,
+    "wires": [
+      [
+        "eda5740000000005"
+      ],
+      [
+        "eda5740000000006"
+      ],
+      [
+        "eda5740000000007"
+      ]
+    ]
+  },
+  {
+    "id": "eda5740000000005",
+    "type": "debug",
+    "z": "eda5740000000000",
+    "name": "Matching fields",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 760,
+    "y": 140,
+    "wires": []
+  },
+  {
+    "id": "eda5740000000006",
+    "type": "debug",
+    "z": "eda5740000000000",
+    "name": "Manual review",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 760,
+    "y": 220,
+    "wires": []
+  },
+  {
+    "id": "eda5740000000007",
+    "type": "debug",
+    "z": "eda5740000000000",
+    "name": "Check input",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 760,
+    "y": 300,
+    "wires": []
+  },
+  {
+    "id": "eda5740000000008",
+    "z": "eda5740000000000",
+    "type": "comment",
+    "name": "Click each input, then open Debug · Synthetische Daten",
+    "info": "Only the fields in this profile are checked. Always verify trading partners separately.",
+    "x": 290,
+    "y": 60,
+    "wires": []
+  }
+]

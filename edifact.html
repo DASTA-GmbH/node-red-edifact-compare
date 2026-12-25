@@ -1,0 +1,32 @@
+<script type="text/javascript">
+RED.nodes.registerType('dasta-edifact-compare', {
+    category: 'function', color: '#A6D7CF',
+    defaults: { name: { value: '' } },
+    inputs: 1, outputs: 3,
+    outputLabels: ['Matching fields', 'Review', 'Input error'],
+    icon: 'font-awesome/fa-exchange',
+    label: function () { return this.name || 'EDIFACT Compare'; },
+    paletteLabel: 'EDIFACT Compare'
+});
+</script>
+<script type="text/html" data-template-name="dasta-edifact-compare">
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name" placeholder="EDIFACT Compare">
+    </div>
+    <div class="form-tips">Pass a single object containing both <code>orders</code> and <code>ordrsp</code> strings in <code>msg.payload</code>. Use the example flow to try it.</div>
+</script>
+<script type="text/html" data-help-name="dasta-edifact-compare">
+<p>Compares one ORDERS message and the corresponding ORDRSP in a limited UN/EDIFACT D.96A profile by LIN number.</p>
+<h3>Inputs</h3>
+<dl class="message-properties">
+<dt>payload.orders <span class="property-type">string</span></dt><dd>Original order, up to 1 MiB.</dd>
+<dt>payload.ordrsp <span class="property-type">string</span></dt><dd>Order response, up to 1 MiB.</dd>
+</dl>
+<h3>Outputs</h3>
+<ol><li>Matching fields. No automatic order approval.</li>
+<li>Review changed lines in <code>payload.changed</code> or a conflicting BGM in <code>payload.headerConflict</code>.</li>
+<li>Input error. Check <code>payload.code</code> and the optional segment number.</li></ol>
+<p>The result replaces the payload. Other message properties pass through. Confirm partners separately.</p>
+<p><a href="https://www.dasta-gmbh.de/en/insights/edifact-compare/">Example</a> · <a href="https://www.dasta-gmbh.de/wissen/edifact-compare/">Praxisbeispiel</a></p>
+</script>
