@@ -1,0 +1,61 @@
+name: Publish reviewed Node-RED package
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Enter @dastagmbh/node-red-edifact-compare@0.1.0 to publish
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: npm-first-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    environment: npm
+    env:
+      SHA256: 3e2e540d60bcb6cef6953357f93ff98b9ff211f0f3eb07c110c165c32eb7526d
+      ASSET: dastagmbh-node-red-edifact-compare-0.1.0.tgz
+    steps:
+      - name: Check release authorization
+        env:
+          REQUEST: ${{ inputs.confirm }}
+          ENABLED: ${{ vars.PUBLISH_ENABLED }}
+          APPROVED: ${{ vars.APPROVED_SHA256 }}
+        run: |
+          set -eu
+          test "$GITHUB_REPOSITORY" = DASTA-GmbH/node-red-edifact-compare
+          test "$GITHUB_REF" = refs/heads/main
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$REQUEST" = '@dastagmbh/node-red-edifact-compare@0.1.0'
+          test "$ENABLED" = true
+          test "$APPROVED" = "$SHA256"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22.24.0'
+          package-manager-cache: false
+          registry-url: https://registry.npmjs.org
+      - name: Verify the exact GitHub release and reject duplicates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/v0.1.0" --jq .sha)" = "$GITHUB_SHA"
+          gh release download v0.1.0 --repo "$GITHUB_REPOSITORY" --pattern "$ASSET"
+          printf '%s  %s\n' "$SHA256" "$ASSET" | sha256sum --check -
+          status=$(curl --silent --show-error --output registry.json --write-out '%{http_code}' 'https://registry.npmjs.org/@dastagmbh%2fnode-red-edifact-compare')
+          test "$status" = 404
+          node -e "if (require('./registry.json').error !== 'Not found') process.exit(1)"
+      - name: Publish the verified archive
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -eu
+          test -n "$NODE_AUTH_TOKEN"
+          test "$(npm whoami --registry=https://registry.npmjs.org/)" = dastagmbh
+          printf '%s  %s\n' "$SHA256" "$ASSET" | sha256sum --check -
+          npm publish "./$ASSET" --access public --ignore-scripts --registry=https://registry.npmjs.org/
