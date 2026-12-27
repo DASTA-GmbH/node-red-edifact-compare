@@ -25,6 +25,17 @@ All example data is synthetic. The examples require no external services.
    LIN 30 is absent, LIN 40 changes unit and LIN 50 is new. LIN 20 still matches.
 3. Output 3 reports `mismatch` because the reply references a different order.
 
+### Which 24 pieces still need confirmation?
+
+Open the second Inject node and find both `A-100` lines in `orders`. LIN 10 requests 12 pieces
+and LIN 30 requests 24. Click Inject and look for `{"number":"30","issues":["missing"]}`
+on output 2. The reply’s nine pieces belong to LIN 10. Keep LIN 30 open and ask the supplier
+to confirm its quantity and date before the invoice arrives.
+
+Compare this with [DASTA’s separate n8n invoice check](https://www.dasta-gmbh.de/en/insights/n8n-invoice-matching/).
+It matches an invoice, an order and a receipt by order ID and SKU. The two `A-100` lines share
+that key. Resolve the line references first. The review payload cannot serve as a goods receipt.
+
 ## Message contract
 
 Pass one object as `msg.payload` with two text properties, `orders` and `ordrsp`.
@@ -60,6 +71,16 @@ Beispielablauf zeigt vier auffällige Positionen. Obwohl Artikel A-100 zweimal
 bestellt wurde, fehlt die Antwort zu LIN 30. Die Positionsnummer entscheidet.
 Ausgang 1 zeigt gleiche Vergleichsfelder, Ausgang 2 führt zur manuellen Prüfung,
 Ausgang 3 meldet Eingabe- oder Zuordnungsfehler. Keine automatische Auftragsfreigabe.
+
+Öffnen Sie im zweiten Inject-Knoten `orders`. Für `A-100` stehen 12 Stück in LIN 10 und
+24 in LIN 30. Lösen Sie den Test aus und suchen Sie an Ausgang 2 nach `missing` für LIN 30.
+Die neun Stück der Antwort gehören zu LIN 10. Lassen Sie LIN 30 offen und klären Sie Menge
+und Liefertermin vor Rechnungseingang mit dem Lieferanten.
+
+Im [separaten n8n-Rechnungsabgleich von DASTA](https://www.dasta-gmbh.de/wissen/n8n-rechnungsabgleich/)
+verbinden Bestellnummer und Artikelnummer die Rechnung mit Bestellung und Wareneingang.
+Beide Positionen für `A-100` hätten denselben Schlüssel. Klären Sie zuerst die Zuordnung
+der Positionen. Der Prüfhinweis belegt keinen Wareneingang.
 
 One message per string, printable ASCII, optional BOM and UNA, 1 MiB,
 20,000 segments and 5,000 lines maximum per message. Limited D.96A profile:
